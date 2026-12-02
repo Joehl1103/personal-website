@@ -31,7 +31,8 @@ async function router() {
 
   const match = matchPathToView(location.pathname,routes);
   const { path } = match;
-  const view = new match.view(path);
+  const route = routes.find(r => r.path === path)
+  const view = new route.view();
   const html = await view.getHtml();
   const content = document.getElementById("content");
   content.innerHTML = html;

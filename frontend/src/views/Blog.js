@@ -1,20 +1,35 @@
 import AbstractView from "./AbstractView.js";
 import { iconElements } from "../components/helpers/icons.js";
-import constants from "../constants.js";
-import manifest from "../content/manifest.json";
+import { SUBSTACK } from "../constants.js";
+import manifestStd from "../content/manifest.json" with { type: 'json'};
+import { parseDate } from "./BlogHelpers.js";
 
 export default class extends AbstractView {
-  constructor() {
+  constructor(manifestArg = undefined, documentArg = undefined) {
     super();
-    this.title = this.setTitle("Projects");
-    this.manifest = manifest;
+    this.title = this.setTitle("Projects",documentArg);
+    if(!manifestArg){
+      this.manifest = this.#sortManifestByDateDESC(manifestStd);
+    } else {
+      this.manifest = this.#sortManifestByDateDESC(manifestArg);
+    }
   }
 
   getTitle() {
     return this.title;
   }
 
+  /* @param {array}: unsorted
+   * @returns {array}: sorted
+   * */
+  #sortManifestByDateDESC(manifestUnsorted){
+    return manifestUnsorted.sort((a,b) => {
+      return parseDate(b.date) - parseDate(a.date)
+    })
+  }
+
   async getHtml() {
+    
     return `
       <div>
         <h1 class="main-headers">Blog</h1>
@@ -31,7 +46,7 @@ export default class extends AbstractView {
           ></blog-list-element>`).join("")}
       </div>
       <div class="blog-substack">
-      <p class="blog-list-substack" ><i>Substack</i> <a href="${constants.SUBSTACK}">${iconElements.fa_substack}</a></p>
+      <p class="blog-list-substack" ><i>Substack</i> <a href="${SUBSTACK}">${iconElements.fa_substack}</a></p>
       </div>
   `;
   }
