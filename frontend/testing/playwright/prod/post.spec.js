@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import manifest from "../../../src/content/manifest.json" with { type: 'json' };
+import { BLOG_STRING_DATE_REGEX } from "../../../src/constants.js";
 
 test("post display post title, date, content, arrow and view on", async ({ page }) => {
   const firstItem = manifest[0]

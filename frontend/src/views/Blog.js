@@ -1,13 +1,17 @@
 import AbstractView from "./AbstractView.js";
 import { iconElements } from "../components/helpers/icons.js";
-import constants from "../constants.js";
-import manifest from "../content/manifest.json";
+import { SUBSTACK } from "../constants.js";
+import manifestStd from "../content/manifest.json" with { type: 'json'};
 
 export default class extends AbstractView {
-  constructor() {
+  constructor(manifestArg = undefined, documentArg = undefined) {
     super();
-    this.title = this.setTitle("Projects");
-    this.manifest = manifest;
+    this.title = this.setTitle("Projects",documentArg);
+    if(!manifestArg){
+      this.manifest = manifestStd;
+    } else {
+      this.manifest = manifestArg;
+    }
   }
 
   getTitle() {
@@ -15,6 +19,7 @@ export default class extends AbstractView {
   }
 
   async getHtml() {
+    console.log('manifest',this.manifest)
     return `
       <div>
         <h1 class="main-headers">Blog</h1>
@@ -31,7 +36,7 @@ export default class extends AbstractView {
           ></blog-list-element>`).join("")}
       </div>
       <div class="blog-substack">
-      <p class="blog-list-substack" ><i>Substack</i> <a href="${constants.SUBSTACK}">${iconElements.fa_substack}</a></p>
+      <p class="blog-list-substack" ><i>Substack</i> <a href="${SUBSTACK}">${iconElements.fa_substack}</a></p>
       </div>
   `;
   }
