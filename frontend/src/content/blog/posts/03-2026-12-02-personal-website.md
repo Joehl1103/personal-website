@@ -2,7 +2,7 @@
 title: Personal website is live
 date: 12/01/2026
 slug: 03-2026-12-02-personal-website
-x_link: http://x-link.com
+x_link: https://x.com/JosephLoom30487/status/2128234171008975144?a=VMO2DbbNVC-vkKFNYV0&s=20
 substack_link: https://josephloomis.substack.com/p/my-personal-website-is-up?r=359mbd&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true
 linkedin_link: https://lnkd.in/p/gwF-YDxb
 ---
