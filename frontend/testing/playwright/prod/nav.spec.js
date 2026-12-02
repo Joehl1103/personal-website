@@ -4,6 +4,7 @@ let navBar;
 test.beforeEach(async ({ page }) => {
 	await page.goto("/");
   navBar = page.getByTestId('navbar')
+  page.localStorage.clear()
 });
 
 test('has light and dark mode toggle',async( {page }) => {

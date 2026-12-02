@@ -17,7 +17,6 @@ export async function generateManifest(dir){
   const entries = await generateFilePaths(dir);
   const metas = []
   for (const e of entries){
-    console.log(e)
     const raw = await readFile(`${path.join(dir,e)}`,'utf8'); 
     const { meta } = parseFrontMatter(raw);
     const fileNameSameAsSlug = isFileNameSameAsSlug(e,meta.slug);
