@@ -22,4 +22,7 @@ A few more points of technical interest:
 
 Not only does this serve as a portfolio piece, but it also serves as a platform for hosting my portfolio and writing about my developer journey. I will be building out those two features in the coming weeks, including comments and individual pages for each portfolio examples.
 
-<b>Full stack</b>: vanilla js, vanilla css, vitest, playwright
+<b>Full stack</b>:  vitest, playwright
+* Front-end: vanilla js, vanilla css, Open Props
+* Testing: Vitest, Playwright, Testing-Library with jsdom
+* Infra: Nginx, Github Actions

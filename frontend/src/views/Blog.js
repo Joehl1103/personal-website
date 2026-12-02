@@ -2,15 +2,16 @@ import AbstractView from "./AbstractView.js";
 import { iconElements } from "../components/helpers/icons.js";
 import { SUBSTACK } from "../constants.js";
 import manifestStd from "../content/manifest.json" with { type: 'json'};
+import { parseDate } from "./BlogHelpers.js";
 
 export default class extends AbstractView {
   constructor(manifestArg = undefined, documentArg = undefined) {
     super();
     this.title = this.setTitle("Projects",documentArg);
     if(!manifestArg){
-      this.manifest = manifestStd;
+      this.manifest = this.#sortManifestByDateDESC(manifestStd);
     } else {
-      this.manifest = manifestArg;
+      this.manifest = this.#sortManifestByDateDESC(manifestArg);
     }
   }
 
@@ -18,8 +19,17 @@ export default class extends AbstractView {
     return this.title;
   }
 
+  /* @param {array}: unsorted
+   * @returns {array}: sorted
+   * */
+  #sortManifestByDateDESC(manifestUnsorted){
+    return manifestUnsorted.sort((a,b) => {
+      return parseDate(b.date) - parseDate(a.date)
+    })
+  }
+
   async getHtml() {
-    console.log('manifest',this.manifest)
+    
     return `
       <div>
         <h1 class="main-headers">Blog</h1>
