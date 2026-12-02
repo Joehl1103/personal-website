@@ -1,4 +1,3 @@
-import { render, screen } from "@testing-library/dom";
 import jsdom from "jsdom"
 import { test, describe, expect } from "vitest";
 import Blog from "../../../src/views/Blog.js";

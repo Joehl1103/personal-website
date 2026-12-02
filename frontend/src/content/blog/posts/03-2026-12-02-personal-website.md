@@ -1,7 +1,7 @@
 ---
 title: Personal website is live
 date: 12/01/2026
-slug: 2026-12-02-personal-website
+slug: 03-2026-12-02-personal-website
 x_link: http://x-link.com
 substack_link: http://sstack-link.com
 linkedin_link: http://li-link.com

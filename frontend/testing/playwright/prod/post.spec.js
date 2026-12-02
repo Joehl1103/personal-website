@@ -8,7 +8,7 @@ test("post display post title, date, content, arrow and view on", async ({ page 
   await expect(page.locator('.post-back-arrow')).toBeVisible();
   await expect(page.locator(".post-title")).toBeVisible();
   await expect(page.locator('.post-content')).toBeVisible();
-  await expect(page.locator(".post-date")).toHaveText(/^[\d]{2}\/[\d]{2}\/[\d]{4}$/)
+  await expect(page.locator(".post-date")).toHaveText(BLOG_STRING_DATE_REGEX);
   const separators = await page.getByRole("separator").all();
   expect(separators.length).toBe(1);
   const viewOn = page.locator('.view-on');
