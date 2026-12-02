@@ -3,8 +3,8 @@ title: Personal website is live
 date: 12/01/2026
 slug: 03-2026-12-02-personal-website
 x_link: http://x-link.com
-substack_link: http://sstack-link.com
-linkedin_link: http://li-link.com
+substack_link: https://josephloomis.substack.com/p/my-personal-website-is-up?r=359mbd&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true
+linkedin_link: https://lnkd.in/p/gwF-YDxb
 ---
 
 # My personal website is up! 
@@ -18,7 +18,7 @@ Initially I was planning to repurpose an older project and just set up the pipel
 
 A few more points of technical interest:
 * <b>Hosting and deployment</b>: I did not use a hosting service. It is deployed on my own [DigitalOcean](https://www.digitalocean.com/) server using Nginx as the reverse proxy and a bash script for deployment.
-* <b>Blogging</b>: I was initially going to build a backend to host my articles. I ended up going with the simpler option of just building a static website that renders markdown articles, parsed using [marked.js](https://marked.js.org/)). I have always loved markdown, but learning that you can just treat it as html, including adding styling directly into your text (not that I am recommending that), was a very pleasant surprise.
+* <b>Blogging</b>: I was initially going to build a backend to host my articles. I ended up going with the simpler option of just building a static website that renders markdown articles, parsed using [marked.js](https://marked.js.org/). I have always loved markdown, but learning that you can just treat it as html, including adding styling directly into your text (not that I am recommending that), was a very pleasant surprise.
 
 Not only does this serve as a portfolio piece, but it also serves as a platform for hosting my portfolio and writing about my developer journey. I will be building out those two features in the coming weeks, including comments and individual pages for each portfolio examples.
 
