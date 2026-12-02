@@ -51,6 +51,6 @@ test("all links on projects 200", async ({ page }) => {
       console.warn(`No link for ${text}`);
     }
     const res = await page.request.get(href);
-    expect(res.ok()).toBe(true);
+    expect(res.ok(),`${href} res is not ok.`).toBe(true);
   }
 });

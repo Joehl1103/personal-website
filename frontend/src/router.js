@@ -1,5 +1,5 @@
 import Home from "./views/Home.js";
-import Projects from "./views/Projects.js";
+import Projects from "./views/Projects/index.js";
 import Blog from "./views/Blog.js";
 import Post from "./views/Post.js";
 import { matchPathToView } from "./routerHelpers.js";
