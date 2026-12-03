@@ -15,4 +15,7 @@
     text-align: justify;
     max-width: 449px;
   }
+  .blog-divider {
+    max-width: 449px;
+  }
 }
