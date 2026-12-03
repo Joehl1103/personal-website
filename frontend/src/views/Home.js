@@ -15,22 +15,20 @@ export default class extends AbstractView {
     return `
       <h1 class="main-headers">Home</h1>
       <div class="home-top">
-        <div>
-          <img class="headshot" src="${headshot}" width="100" alt="headshot"></img>
-          <h2><b>Joseph Loomis</b></h2>
-        </div>
+        <img class="headshot" src="${headshot}" alt="headshot"></img>
+        <h2>Joseph Loomis</h2>
       </div>
-        <div>
+        <div class="home-text">
           <h3>Who am I?</h3>
           <p>Born in Maine. Grew up in France. Educated in Art and Philosophy in New York and Maryland. Lives in TX.</p>
           <h3>What do I do?</h3>
           <p>I am a developer with a background in business operations. I fell in love with code as the best medium to improve digital systems.</p>
-          <div>
+          <div class="home-stack">
             <h3>Stack</h3>
-          <ul>
-            <li>JavaScript, Node.js, React, TypeScript</li>
-            <li>Express, MongoDB, MySQL</li>
-          </ul>
+            <ul>
+              <li>JavaScript, Node.js, React, TypeScript</li>
+              <li>Express, MongoDB, MySQL</li>
+            </ul>
         </div>
       </div>
       <div class="social">

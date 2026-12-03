@@ -9,4 +9,9 @@
   color: var(--link-hover-color);
 }
 
+@media screen and (min-width: 860px){
+  .projects-intro {
+    text-align:center;
+  }
+}
 

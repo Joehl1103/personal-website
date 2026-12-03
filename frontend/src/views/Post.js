@@ -20,9 +20,11 @@ export default class extends AbstractView {
       const { meta, body } = parseFrontMatter(raw.default)
       const html = mdToHTML(body)
       return `
-        <a href="/blog" class="post-back-arrow">${iconElements.left_arrow}<a/>
-        <h1 class="post-title">${meta.title}</h1>
-        <h3 class="post-date"><i>${meta.date}</i></h3>
+        <div class="post-header">
+          <a class="post-back-arrow" href="/blog" >${iconElements.left_arrow}<a/>
+          <h1 class="post-title">${meta.title}</h1>
+          <h3 class="post-date"><i>${meta.date}</i></h3>
+        </div>
         <div class="post-content">${html}</div>
         <hr>
         <p class="view-on"><i>View on <a href="${meta.substack_link}">Substack</a>, <a href="${meta.linkedin_link}">Linkedin</a>, <a href="${meta.x_link}">X</a></i></p>
