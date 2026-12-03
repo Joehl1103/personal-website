@@ -10,8 +10,11 @@ on:
     types: [opened, reopened, synchronize]
 
 jobs:
-  prep_fe_for_deploy:
+  lint:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -19,21 +22,74 @@ jobs:
           node-version: "24"
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - name: Install dependencies
-        run: npm ci
+      - run: npm ci
+      - run: npm run lint
+
+  unit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
         working-directory: frontend
-      - name: Install playwright browsers
-        run: npx playwright install --with-deps
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npx vitest run
+
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
         working-directory: frontend
-      - name: check style
-        run: npm run lint
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: frontend/dist
+
+  e2e:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - { project: chromium,      browser: chromium }
+          - { project: firefox,       browser: firefox }
+          - { project: webkit,        browser: webkit }
+          - { project: Mobile Chrome, browser: chromium }
+          - { project: Mobile Safari, browser: webkit }
+    defaults:
+      run:
         working-directory: frontend
-      - name: Test
-        run: npm run test:e2e
-        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: frontend/dist
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npx playwright test --config=playwright.prod.config.js --project="${{ matrix.project }}"
 
   deploy_fe:
-    needs: prep_fe_for_deploy
+    needs: [lint,unit,e2e]
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
 
@@ -96,14 +152,6 @@ jobs:
           rsync -rlpvz --delete \
           --chmod=D755,F644 \
           dist/ production:/var/www/personal-website/
-      - name: Notify
-        if: ${{ always() }}
-        uses: ./.github/actions/notify
-        with:
-          repo: Personal website
-          status: ${{ job.status }}
-          job-name: deploy_fe
-          discord-webhook: ${{ secrets.discord-webhook }}
 
       - name: Remove deploy credentials
         if: always()

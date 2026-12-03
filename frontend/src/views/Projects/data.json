@@ -1,0 +1,34 @@
+{
+  "fullStackOpenProjects": [
+    {
+      "title": "Patientor",
+      "description": "A medical management application",
+      "stack": "React, Material UI, TS, Node, Express",
+      "codeUrl": "https://github.com/Joehl1103/fso-patientor-typescript",
+      "demoUrl": "https://fso-patientor-typescript.vercel.app/"
+    },
+    {
+      "title": "Redux Blog List Application",
+      "description": "Full-stack blog catalog with authentication, CRUD workflows, and a complete testing pyramid.",
+      "stack": "React, Redux, React Router, Tailwind CSS, JWT, Express, MongoDB, Playwright",
+      "codeUrl": "https://github.com/Joehl1103/fso-blogs-redux",
+      "demoUrl": "https://fso-blogs-redux.vercel.app/login"
+    },
+    {
+      "title": "PostgreSQL / Sequelize TypeScript API",
+      "description": "A full CRUD API for PostgreSQL using Sequelize ORM",
+      "stack": "TypeScript, Express, Docker, Vitest, Sequelize, Umzug, Supertest",
+      "codeUrl": "https://github.com/Joehl1103/fso-patientor-typescript",
+      "demoUrl": "false"
+    }
+  ],
+  "personalProjects": [
+    {
+      "title": "THIS WEBSITE!",
+      "description": "it's just my website",
+      "stack": "Vanilla, Web-Components",
+      "codeUrl": "https://github.com/Joehl1103/personal-website/tree/master",
+      "demoUrl": "false"
+    }
+  ]
+}
