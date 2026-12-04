@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import HtmlWebpackPlugin from "html-webpack-plugin";
+import { require } from "./config.js";
+require('dotenv').config()
 
 const __dirname = import.meta.dirname;
 
@@ -95,7 +97,7 @@ export default {
       publicPath: "/"
     },
     compress: true,
-    port: 5001,
+    port: process.env.DEV_PORT,
     historyApiFallback: true,
     hot: true,
   } 
