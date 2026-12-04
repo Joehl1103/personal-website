@@ -1,11 +1,10 @@
+import { fillTemplateVariables } from "../../helpers.js";
 import AbstractView from "../AbstractView.js";
-import html from "./index.html?raw"
+import body from "./index.html?raw"
 
 export default class extends AbstractView {
   constructor() {
-    super(html,{
-      headshot: "/assets/hdsht.jpg"
-    });
+    super();
     this.title = this.setTitle("Home");
   }
 
@@ -14,6 +13,9 @@ export default class extends AbstractView {
   }
 
  getHtml() {
-    return this.body;
+    const slots = {
+      headshot: "/assets/hdsht.jpg"
+    }
+    return fillTemplateVariables(body,slots);
   }
 }
