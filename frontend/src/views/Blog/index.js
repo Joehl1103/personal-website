@@ -1,4 +1,4 @@
-import AbstractView from "../AbstractView.js";
+import AbstractView from "../AbstractView_plain.js";
 import { iconElements } from "../../components/helpers/icons.js";
 import { SUBSTACK } from "../../constants.js";
 import manifestStd from "../../content/manifest.json" with { type: 'json'};
@@ -46,7 +46,12 @@ export default class extends AbstractView {
           ></blog-list-element>`).join("")}
       </div>
       <div class="blog-substack">
-      <p class="blog-list-substack" ><i>Substack</i> <a href="${SUBSTACK}">${iconElements.fa_substack}</a></p>
+      <p class="blog-list-substack" >
+        <span><i>Substack</i></span>
+        <a href="${SUBSTACK}">
+          ${iconElements.fa_substack}
+        </a>
+      </p>
       </div>
   `;
   }
