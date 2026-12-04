@@ -17,3 +17,17 @@ test("home displays main elements", async ({ page }) => {
   await expect(homeText.locator("p")).toHaveCount(2);
   await expect(page.locator(".social-home")).not.toBeEmpty();
 })
+
+test("home heading stays centered above 860px", async ({ page }) => {
+  await page.setViewportSize({ width: 900, height: 800 });
+  await page.goto("/");
+  const delta = await page.evaluate(() => {
+    const heading = document.querySelector(".main-headers");
+    const range = document.createRange();
+    range.selectNodeContents(heading);
+    const text = range.getBoundingClientRect();
+    const content = document.getElementById("content").getBoundingClientRect();
+    return Math.abs((text.left + text.width / 2) - (content.left + content.width / 2));
+  });
+  expect(delta).toBeLessThan(1);
+})
