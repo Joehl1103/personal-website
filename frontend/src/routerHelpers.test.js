@@ -1,6 +1,6 @@
 import {test,expect} from "vitest";
 import { matchPathToView } from "./routerHelpers.js";
-import Home from "./views/Home.js";
+import Home from "./views/Home/index.js";
 import Post from "./views/Post.js";
 import _404 from "./views/404.js";
 

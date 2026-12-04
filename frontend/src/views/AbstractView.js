@@ -1,5 +1,8 @@
+import { fillTemplateVariables } from "../helpers.js";
 export default class {
-  constructor() {}
+  constructor(html,slots) {
+    this.body = fillTemplateVariables(html,slots)
+  }
 
   setTitle(title, documentArg = undefined) {
     if(!documentArg){
@@ -7,6 +10,10 @@ export default class {
     } else {
       documentArg.title = title;
     }
+  }
+
+  setHTMLBody(html,slots){
+    return fillTemplateVariables(html,slots);
   }
 
   async getHtml() {

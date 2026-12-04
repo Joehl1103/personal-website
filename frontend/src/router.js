@@ -1,4 +1,4 @@
-import Home from "./views/Home.js";
+import Home from "./views/Home/index.js";
 import Projects from "./views/Projects/index.js";
 import Blog from "./views/Blog/index.js";
 import Post from "./views/Post.js";
