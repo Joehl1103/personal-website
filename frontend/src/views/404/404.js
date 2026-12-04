@@ -1,5 +1,5 @@
 import AbstractView from "./AbstractView.js";
-
+import body from "./index.html?raw";
 export default class extends AbstractView {
   constructor(){
     super();
@@ -11,8 +11,6 @@ export default class extends AbstractView {
   }
 
   async getHtml(){
-    return `
-      <h1 class="main-headers">404 - Page Not Found</h1>
-    `
+    return body 
   }
 }
