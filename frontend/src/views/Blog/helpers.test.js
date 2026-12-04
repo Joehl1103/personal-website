@@ -1,4 +1,4 @@
-import { parseDate } from "./BlogHelpers.js";
+import { parseDate } from "./helpers.js";
 import { test, expect, describe } from "vitest";
 
 describe('parseDate', () => {
