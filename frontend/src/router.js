@@ -3,7 +3,7 @@ import Projects from "./views/Projects/index.js";
 import Blog from "./views/Blog/index.js";
 import Post from "./views/Post.js";
 import { matchPathToView } from "./routerHelpers.js";
-import FourOFour from "./views/fourOfour.js";
+import _404 from "./views/404.js";
 
 async function router() {
   const routes = [
@@ -11,7 +11,7 @@ async function router() {
     { path: "/projects", view: Projects },
     { path: "/blog", view: Blog },
     { path: "/blog/:slug", view: Post },
-    { path: "/404", view: FourOFour}
+    { path: "/404", view: _404}
   ];
 
   for (const route of routes){
