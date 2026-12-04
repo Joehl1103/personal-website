@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
-  page.goto("/blog");
+  await page.goto("/blog");
 })
 
 test("blog home page", async ({ page }) => {
