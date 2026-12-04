@@ -1,4 +1,4 @@
-import AbstractView from "./AbstractView.js";
+import AbstractView from "./../AbstractView.js";
 import body from "./index.html?raw";
 export default class extends AbstractView {
   constructor(){
