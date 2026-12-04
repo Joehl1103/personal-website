@@ -31,7 +31,7 @@ export default class extends AbstractView {
             </ul>
         </div>
       </div>
-      <div class="social">
+      <div class="social-home">
         <p>find me on </p>
         <socials-component></socials-component>
       </div>
