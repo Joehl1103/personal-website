@@ -1,8 +1,8 @@
 import jsdom from "jsdom"
 import { test, describe, expect } from "vitest";
-import Blog from "../../../src/views/Blog.js";
+import Blog from "../../../src/views/Blog/index.js";
 import manifest from "./fixtures/manifest-fixture.json"
-import { parseDate } from "../../../src/views/BlogHelpers.js";
+import { parseDate } from "../../../src/views/Blog/helpers.js";
 
 const { JSDOM } = jsdom
 const document = new JSDOM().window

@@ -1,6 +1,6 @@
-import { mdToHTML, parseFrontMatter } from "../content/utils/markdown.js";
-import AbstractView from "./AbstractView.js";
-import { iconElements } from "../components/helpers/icons.js";
+import { mdToHTML, parseFrontMatter } from "../../content/utils/markdown.js";
+import AbstractView from "../AbstractView.js";
+import { iconElements } from "../../components/helpers/icons.js";
 
 export default class extends AbstractView {
   constructor(){
@@ -16,7 +16,8 @@ export default class extends AbstractView {
     const pathnameMatch = location.pathname.match(/^\/[^/]+\/(.+)$/);
     if(pathnameMatch[1]){
       this.slug = pathnameMatch[1];
-      const raw = await import(`../content/blog/posts/${this.slug}.md?raw`)
+      //TODO: refactor url creation dynamically
+      const raw = await import(`../../content/blog/posts/${this.slug}.md?raw`)
       const { meta, body } = parseFrontMatter(raw.default)
       const html = mdToHTML(body)
       return `

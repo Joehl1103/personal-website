@@ -88,6 +88,11 @@ export default {
       {
         test: /\.css$/i,
         use: ["style-loader","css-loader"]
+      },
+      {
+        test: /\.html$/i,
+        resourceQuery: /raw/,
+        type: "asset/source"
       }
     ],
   },
