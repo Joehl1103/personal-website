@@ -1,11 +1,15 @@
 import { mdToHTML, parseFrontMatter } from "../../content/utils/markdown.js";
 import AbstractView from "../AbstractView.js";
 import { iconElements } from "../../components/helpers/icons.js";
+import body from "./index.html?raw"
+import error from "./error.html?raw"
+import { fillTemplateVariables } from "../../helpers.js";
 
 export default class extends AbstractView {
   constructor(){
     super();
     this.title = "";
+    this.body = body
   }
 
   getTitle() {
@@ -20,21 +24,16 @@ export default class extends AbstractView {
       const raw = await import(`../../content/blog/posts/${this.slug}.md?raw`)
       const { meta, body } = parseFrontMatter(raw.default)
       const html = mdToHTML(body)
-      return `
-        <div class="post-header">
-          <a class="post-back-arrow" href="/blog" >${iconElements.left_arrow}</a>
-          <h1 class="post-title">${meta.title}</h1>
-          <h3 class="post-date"><i>${meta.date}</i></h3>
-        </div>
-        <div class="post-content">${html}</div>
-        <hr>
-        <p class="view-on">
-          <i>View on <a href="${meta.substack_link}">Substack</a>, <a href="${meta.linkedin_link}">Linkedin</a>, <a href="${meta.x_link}">X</a></i>
-        </p>
-      `
+      return fillTemplateVariables(this.body,{
+        iconElement: iconElements.left_arrow,
+        body: html,
+        title: meta.title,
+        date: meta.date,
+        ssLink: meta.substack_link,
+        llLink: meta.linkedin_link,
+        xLink: meta.x_link
+      })
     }
-    return `
-      <p>Unable to parse the pathname into a slug.</p>
-    `
+    return error
   }
 }
