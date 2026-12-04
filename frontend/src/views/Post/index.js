@@ -15,7 +15,6 @@ export default class extends AbstractView {
   getTitle() {
     return this.title;
   }
-
   async getHtml(){
     const pathnameMatch = location.pathname.match(/^\/[^/]+\/(.+)$/);
     if(pathnameMatch[1]){
