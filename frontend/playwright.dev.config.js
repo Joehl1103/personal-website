@@ -1,7 +1,10 @@
 // @ts-check
 import { defineConfig, devices } from "@playwright/test";
+import { require } from "./config.js";
+require('dotenv').config()
 
-const baseURL = `http://127.0.0.1:5001`;
+const PORT = process.env.DEV_PORT
+const baseURL = `http://127.0.0.1:${PORT}`;
 
 /**
  * Read environment variables from file.
@@ -76,7 +79,7 @@ export default defineConfig({
   /* Run your local dev server before starting the tests */
   webServer: {
         name: "dev",
-        command: `npm run dev`,
+        command: `PORT=${PORT} npm run dev`,
         cwd: import.meta.dirname,
         url: baseURL,
         reuseExistingServer: false,
