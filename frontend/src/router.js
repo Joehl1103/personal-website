@@ -1,9 +1,9 @@
 import Home from "./views/Home/index.js";
 import Projects from "./views/Projects/index.js";
 import Blog from "./views/Blog/index.js";
-import Post from "./views/Post.js";
+import Post from "./views/Post/index.js";
 import { matchPathToView } from "./routerHelpers.js";
-import _404 from "./views/404.js";
+import _404 from "./views/404/index.js";
 
 async function router() {
   const routes = [
