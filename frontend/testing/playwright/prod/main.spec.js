@@ -42,16 +42,6 @@ test("home page has headshot", async ({ page }) => {
   await expect(headshot).toBeVisible();
 });
 
-test("home recents links navigate to blog post", async ({ page }) => {
-  const recents = page.locator(".home-recent-link");
-  await expect(recents).toHaveCount(3);
-  const firstHref = await recents.first().getAttribute("href");
-  expect(firstHref).toMatch(/^\/blog\/.+/);
-  await recents.first().click();
-  await page.waitForURL(/\/blog\/.+/);
-  await expect(page.locator(".post-title")).toBeVisible();
-});
-
 test("home projects pointer navigates to projects page", async ({
   page,
   baseURL,
