@@ -9,7 +9,11 @@ test("expect heading nav and footer to be present on every page", async ({
   baseURL,
 }) => {
   const pageData = {
-    home: { "nav-link": "home-link", "header-text": "Home", route: "/" },
+    home: {
+      "nav-link": "home-link",
+      "header-text": "Joseph Loomis",
+      route: "/",
+    },
     projects: {
       "nav-link": "projects-link",
       "header-text": "Projects",
@@ -36,6 +40,15 @@ test("expect heading nav and footer to be present on every page", async ({
 test("home page has headshot", async ({ page }) => {
   const headshot = page.getByAltText("headshot");
   await expect(headshot).toBeVisible();
+});
+
+test("home projects pointer navigates to projects page", async ({
+  page,
+  baseURL,
+}) => {
+  await page.locator('.home-pointer a[href="/projects"]').click();
+  expect(page.url()).toBe(`${baseURL}/projects`);
+  await expect(page.getByRole("heading", { level: 1, name: "Projects" })).toBeVisible();
 });
 
 test("all links on projects 200", async ({ page }) => {

@@ -1,22 +1,56 @@
-<h1 class="main-headers">Home</h1>
-<div class="home-top">
-  <img class="headshot" src={{headshot}} alt="headshot"></img>
-  <h2>Joseph Loomis</h2>
-</div>
-  <div class="home-text">
-    <h3>Who am I?</h3>
-    <p>Born in Maine. Grew up in France. Educated in Art and Philosophy in New York and Maryland. Lives in TX.</p>
-    <h3>What do I do?</h3>
+<div class="home-page">
+  <header class="home-top">
+    <img class="headshot" src="{{headshot}}" alt="headshot">
+    <h1 class="main-headers">Joseph Loomis</h1>
+    <p class="home-tagline">Software developer building web applications and CRM integrations.</p>
+  </header>
+
+  <hr class="home-divider">
+
+  <section class="home-text" aria-labelledby="home-about-heading">
+    <h2 id="home-about-heading">Who am I?</h2>
+    <p>I was born in Maine, grew up in France, studied Art and Philosophy in New York and Maryland, and now live in TX.</p>
+
+    <h2>What do I do?</h2>
     <p>I am a developer with a background in business operations. I fell in love with code as the best medium to improve digital systems.</p>
-    <div class="home-stack">
-      <h3>Stack</h3>
-      <ul>
-        <li>JavaScript, Node.js, React, TypeScript</li>
-        <li>Express, MongoDB, MySQL</li>
-      </ul>
+
+    <p class="home-pointer">
+      See what I've been building on the <a href="/projects" data-link>Projects</a> page, or browse my code on <a href="https://github.com/Joehl1103" target="_blank" rel="noopener noreferrer">GitHub</a>.
+    </p>
+  </section>
+
+  <section class="home-stack" aria-labelledby="home-stack-heading">
+    <h2 id="home-stack-heading">Stack</h2>
+    <ul class="home-stack-grid">
+      <li class="home-stack-category">
+        <h3>Languages &amp; Frontend</h3>
+        <p>JavaScript, TypeScript, Python, React, Vanilla JS &amp; Web Components, Webpack, Streamlit</p>
+      </li>
+      <li class="home-stack-category">
+        <h3>Backend &amp; APIs</h3>
+        <p>Node.js, Express, REST APIs, GraphQL</p>
+      </li>
+      <li class="home-stack-category">
+        <h3>Databases</h3>
+        <p>PostgreSQL, MySQL, MongoDB, SQL, Sequelize</p>
+      </li>
+      <li class="home-stack-category">
+        <h3>Testing &amp; CI</h3>
+        <p>Vitest, Playwright, Git, GitHub Actions (CI/CD)</p>
+      </li>
+      <li class="home-stack-category">
+        <h3>Cloud &amp; Infrastructure</h3>
+        <p>Docker, Nginx, Azure (serverless functions), AWS (familiar via coursework)</p>
+      </li>
+      <li class="home-stack-category">
+        <h3>CRM &amp; Integrations</h3>
+        <p>HubSpot (workflows, custom coded actions, HubDB, HubL email modules)</p>
+      </li>
+    </ul>
+  </section>
+
+  <div class="social-home">
+    <p>find me on</p>
+    <socials-component></socials-component>
   </div>
-</div>
-<div class="social-home">
-  <p>find me on </p>
-  <socials-component></socials-component>
 </div>

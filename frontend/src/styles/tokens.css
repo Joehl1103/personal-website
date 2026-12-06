@@ -16,6 +16,7 @@
   --nav-footer-bg: var(--stone-10);
   --nav-hover-bg: #ddd;
   --icon-color: black;
+  --border-color: var(--sand-4);
 }
 
 :root[data-theme="dark"] {
@@ -26,4 +27,5 @@
   --link-hover-color: var(--brown-1);
   --icon-color: inherit;
   --header-font-color: var(--sand-1);
+  --border-color: var(--sand-9);
 }

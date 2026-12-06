@@ -1,27 +1,128 @@
+.home-page {
+  width: 100%;
+  max-width: 920px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.home-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.home-top .main-headers {
+  margin: 4px 0 0;
+  font-size: 30px;
+}
+
+.home-tagline {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  max-width: 540px;
+}
+
 .headshot {
-  width: 150px;
-  height: 150px;
-  object-fit:cover;
+  width: 112px;
+  height: 112px;
+  object-fit: cover;
   border-radius: 50%;
+  border: 2px solid var(--border-color);
+}
+
+.home-divider {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: 0;
+}
+
+.home-text,
+.home-stack {
+  text-align: center;
+}
+
+.home-text {
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+.home-text h2,
+.home-stack h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.home-text h2:not(:first-child) {
+  margin-top: 16px;
+}
+
+.home-text p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.home-text .home-pointer {
+  margin-top: 12px;
+}
+
+.home-pointer a:hover {
+  color: var(--link-hover-color);
+}
+
+.home-stack-grid {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px 24px;
+}
+
+.home-stack-category {
+  padding-top: 8px;
+  border-top: 1px solid var(--border-color);
+}
+
+.home-stack-category h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.home-stack-category p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.social-home {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.social-home p {
+  margin: 0;
 }
 
 @media screen and (max-width: 480px) {
-  .home-top {
-    display: flex;
-    flex-direction: column;
-    text-align: center;
+  .social-home {
+    display: none;
   }
 }
 
-@media screen and (min-width: 860px){
-  .home-text {
-    display: flex;
-    flex-direction: column;
-    align-items:center;
+@media screen and (min-width: 600px) {
+  .home-stack-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .home-stack {
-    display: flex;
-    flex-direction: column;
-    align-items:center;
+}
+
+@media screen and (min-width: 860px) {
+  .home-stack-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
