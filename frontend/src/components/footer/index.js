@@ -1,3 +1,6 @@
+import { fillTemplateVariables } from "../../helpers.js";
+import body from "./index.html?raw";
+
 class Footer extends HTMLElement {
   constructor() {
     super();
@@ -8,11 +11,7 @@ class Footer extends HTMLElement {
   }
 
   render() {
-    this.innerHTML = `
-    <div class="footer">
-      <socials-component class="socials-footer" data-testid="footer-socials"></socials-component>
-    </div>
-  `;
+    this.innerHTML = fillTemplateVariables(body, {});
   }
 }
 
