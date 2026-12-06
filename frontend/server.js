@@ -15,7 +15,7 @@ app.use(express.static(distPath));
 
 // for any path after root, serves index.html as the entry point
 app.get("{/*path}", (_req, res) => {
-  res.sendFile(path.join(distPath, "index.html"));
+  res.sendFile("index.html", { root: distPath });
 });
 
 
