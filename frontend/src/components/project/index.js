@@ -1,4 +1,4 @@
-import {iconElements} from "./helpers/icons.js";
+import {iconElements} from "./../helpers/icons.js";
 
 class Project extends HTMLElement {
   constructor() {
