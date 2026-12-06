@@ -9,6 +9,7 @@ const iconClasses = {
   fa_twitter: 'fa-brands fa-square-x-twitter',
   fa_github: 'fa-brands fa-github',
   fa_substack: 'fa-brands fa-substack',
+  email: 'fa-regular fa-envelope',
   dark_mode: 'fa-solid fa-moon',
   light_mode: 'fa-regular fa-sun',
   left_arrow: "fa-solid fa-angle-left",

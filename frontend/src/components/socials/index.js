@@ -16,6 +16,7 @@ class Socials extends HTMLElement {
       linkedinIcon: iconElements.fa_linkedin,
       twitterIcon: iconElements.fa_twitter,
       githubIcon: iconElements.fa_github,
+      emailIcon: iconElements.email
     });
   }
 }
