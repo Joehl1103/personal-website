@@ -1,4 +1,6 @@
 import {iconElements} from "./../helpers/icons.js";
+import { fillTemplateVariables } from "../../helpers.js";
+import body from "./index.html?raw";
 
 class Project extends HTMLElement {
   constructor() {
@@ -28,14 +30,15 @@ class Project extends HTMLElement {
     this.codeUrl = this.dataset.codeurl;
     this.demoUrl = this.dataset.demourl;
     let liveDemo = this.setLiveDemo(this.demoUrl);
-    this.innerHTML = `
-    <li class="project-li">
-      <b>${this.title}</b>, ${this.description}</br> 
-      <span>${iconElements.stack}</span>&nbsp;<i>${this.stack}</i></br>
-      <span>${iconElements.code}</span>&nbsp;<a href="${this.codeUrl}">Code</a>
-      ${liveDemo}
-    </li>
-  `;
+    this.innerHTML = fillTemplateVariables(body, {
+      title: this.title,
+      description: this.description,
+      stackIcon: iconElements.stack,
+      stack: this.stack,
+      codeIcon: iconElements.code,
+      codeUrl: this.codeUrl,
+      liveDemo,
+    });
   }
 
 }

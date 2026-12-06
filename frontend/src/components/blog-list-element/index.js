@@ -1,5 +1,5 @@
-// import { fillTemplateVariables } from "../../helpers.js";
-// import body from "./index.html";
+import { fillTemplateVariables } from "../../helpers.js";
+import body from "./index.html?raw";
 
 class BlogListElement extends HTMLElement {
 
@@ -17,20 +17,12 @@ class BlogListElement extends HTMLElement {
     this.slug = this.dataset.slug;
     this.title = this.dataset.title;
     this.date = this.dataset.date;
-    // const body = fillTemplateVariables(body, {
-    //   slug: this.slug,
-    //   title: this.title,
-    //   date: this.date
-    // })
-    this.innerHTML = `
-      <div>
-        <a id="${this.id}" href="/blog/${this.slug}" class="blog-list-element" data-testid=${this.slug}>
-          <p class="blog-list-title">${this.title}</p>
-          <p class="blog-list-date"><i>${this.date}</i></p>
-          <hr class="blog-list-hr">
-        </a>
-      </div>
-    `
+    this.innerHTML = fillTemplateVariables(body, {
+      id: this.id,
+      slug: this.slug,
+      title: this.title,
+      date: this.date,
+    });
   }
 }
 

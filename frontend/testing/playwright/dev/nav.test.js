@@ -23,6 +23,14 @@ async function getAndToggleMode(page){
 }
 
 test.describe("toggle mode", () => {
+  test("navigation renders site links", async ({ page }) => {
+    const nav = page.getByTestId("navbar");
+
+    await expect(nav.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
+    await expect(nav.getByRole("link", { name: "Projects" })).toHaveAttribute("href", "/projects");
+    await expect(nav.getByRole("link", { name: "Blog" })).toHaveAttribute("href", "/blog");
+  })
+
   test("page starts on light", async ({ page }) => {
     const content = await page.locator(".wrapper")
     page.on("console",(message)=>{

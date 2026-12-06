@@ -15,7 +15,21 @@ test("home displays main elements", async ({ page }) => {
 
   await expect(homeText.locator("h3")).toHaveCount(3);
   await expect(homeText.locator("p")).toHaveCount(2);
-  await expect(page.locator(".social-home")).not.toBeEmpty();
+  const socialLinks = page.locator(".social-home socials-component a");
+  await expect(socialLinks).toHaveCount(3);
+  await expect(socialLinks.nth(0)).toHaveAttribute("href", "https://www.linkedin.com/in/jkhloomis/");
+  await expect(socialLinks.nth(1)).toHaveAttribute("href", "https://x.com/JosephLoom30487");
+  await expect(socialLinks.nth(2)).toHaveAttribute("href", "https://github.com/Joehl1103");
+})
+
+test("footer renders social links", async ({ page }) => {
+  await page.goto("/");
+  const footer = page.locator("footer-component");
+  const socialLinks = footer.getByTestId("footer-socials").getByRole("link");
+
+  await expect(footer.locator(".footer")).toBeVisible();
+  await expect(socialLinks).toHaveCount(3);
+  await expect(socialLinks.nth(2)).toHaveAttribute("href", "https://github.com/Joehl1103");
 })
 
 test("home heading stays centered above 860px", async ({ page }) => {

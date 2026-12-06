@@ -1,4 +1,6 @@
 import { iconElements } from "./../helpers/icons.js";
+import { fillTemplateVariables } from "../../helpers.js";
+import body from "./index.html?raw";
 
 class Nav extends HTMLElement {
   
@@ -28,16 +30,7 @@ class Nav extends HTMLElement {
 
   render() {
     const toggleIcon = this.modeNext === 'light' ? this.lightModeIcon : this.darkModeIcon;
-    this.innerHTML = `
-      <div data-testid="navbar" class="navbar">
-        <div class="menu">
-          <a href="/" data-link data-testid="home-link">Home</a>
-          <a href="/projects" data-link data-testid="projects-link">Projects</a>
-          <a href="/blog" data-link data-testid="blog-link">Blog</a>
-        </div>
-        <button class="mode-toggle">${toggleIcon}</button>
-      </div>
-  `;
+    this.innerHTML = fillTemplateVariables(body, { toggleIcon });
   }
 }
 

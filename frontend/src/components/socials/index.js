@@ -1,4 +1,6 @@
 import { iconElements } from "./../helpers/icons.js";
+import { fillTemplateVariables } from "../../helpers.js";
+import body from "./index.html?raw";
 
 class Socials extends HTMLElement {
   constructor() {
@@ -10,15 +12,11 @@ class Socials extends HTMLElement {
   }
 
   render() {
-    this.innerHTML = `
-    <div class="social">
-      <div data-testid="socials" class="icons">
-        <a href="https://www.linkedin.com/in/jkhloomis/">${iconElements.fa_linkedin}</a>
-        <a href="https://x.com/JosephLoom30487">${iconElements.fa_twitter}</a>
-        <a href="https://github.com/Joehl1103">${iconElements.fa_github}</a>
-      </div>
-    </div>
-  `;
+    this.innerHTML = fillTemplateVariables(body, {
+      linkedinIcon: iconElements.fa_linkedin,
+      twitterIcon: iconElements.fa_twitter,
+      githubIcon: iconElements.fa_github,
+    });
   }
 }
 
