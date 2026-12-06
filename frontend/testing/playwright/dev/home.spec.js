@@ -13,9 +13,18 @@ test("home displays main elements", async ({ page }) => {
   const homeText = page.locator(".home-text");
   await expect(homeText).toBeVisible();
   await expect(homeText).not.toBeEmpty();
+  await expect(homeText.locator("h2")).toHaveCount(2);
+  await expect(homeText.locator("p")).toHaveCount(3);
+  await expect(page.locator('.home-pointer a[href="/projects"]')).toBeVisible();
+  await expect(
+    page.locator('.home-pointer a[href="https://github.com/Joehl1103"]')
+  ).toBeVisible();
+  await expect(page.locator(".social-home")).toHaveCount(0);
 
-  await expect(homeText.locator("h3")).toHaveCount(3);
-  await expect(homeText.locator("p")).toHaveCount(2);
+  const homeStack = page.locator(".home-stack");
+  await expect(homeStack).toBeVisible();
+  await expect(homeStack.locator("h2")).toHaveText("Stack");
+  await expect(homeStack.locator(".home-stack-category")).toHaveCount(6);
 })
 
 test("home heading stays centered above 860px", async ({ page }) => {
