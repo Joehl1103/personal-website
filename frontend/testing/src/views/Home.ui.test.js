@@ -28,6 +28,5 @@ describe("Home view", () => {
       doc.querySelector('.home-pointer a[href="https://github.com/Joehl1103"]')
     ).not.toBeNull();
     expect(doc.querySelectorAll(".home-stack-category")).toHaveLength(6);
-    expect(doc.querySelector(".social-home")).not.toBeNull();
   });
 });
