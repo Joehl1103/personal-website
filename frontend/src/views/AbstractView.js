@@ -1,5 +1,6 @@
 export default class {
-  constructor() {}
+  constructor() {
+  }
 
   setTitle(title, documentArg = undefined) {
     if(!documentArg){
@@ -8,7 +9,6 @@ export default class {
       documentArg.title = title;
     }
   }
-
   async getHtml() {
     return "";
   }

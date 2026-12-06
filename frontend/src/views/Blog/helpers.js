@@ -1,4 +1,4 @@
-import { BLOG_STRING_DATE_REGEX } from "../constants.js";
+import { BLOG_STRING_DATE_REGEX } from "../../constants.js";
 
 /* @param {string}: a string in the format "MM/DD/YYYY"
  * @returns {Date}
