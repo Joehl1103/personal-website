@@ -77,7 +77,7 @@ A pull request into `master` deploys to staging when it changes one of these pat
 - `.github/workflows/staging.yml`
 - `scripts/deploy/**`
 
-Any other pull request skips the staging deploy. After `staging.yml` is on `master`, Actions → Deploy to staging → Run workflow starts a deploy manually. Before that merge, the pull request trigger is how a deploy runs. A pull request from a fork does not receive repository secrets, so that run cannot log in to the Droplet.
+Any other pull request skips the staging deploy. A pull request from a fork skips it too, because a fork does not receive repository secrets. The deploy runs for a pull request opened in this repository, and for a manual run. After `staging.yml` is on `master`, Actions → Deploy to staging → Run workflow starts a deploy manually. Before that merge, the pull request trigger is how a deploy runs.
 
 Staging uses these secrets:
 

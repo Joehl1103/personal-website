@@ -10,6 +10,8 @@ on:
       - "scripts/deploy/**"
 jobs:
   deploy_staging:
+    # Fork pull requests do not receive secrets. Run only for this repository, and for a manual dispatch.
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
     uses: ./.github/workflows/deploy.yml
     with:
       target_dir: /var/www/personal-website-staging
