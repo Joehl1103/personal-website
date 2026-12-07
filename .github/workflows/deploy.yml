@@ -107,13 +107,15 @@ jobs:
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/deploy_key ~/.ssh/known_hosts
+          # Host target is the alias used by ssh and rsync. It matches only that name.
           cat > ~/.ssh/config <<EOF
+          Host target
             HostName $VPS_HOST
             User $VPS_USER
             IdentityFile ~/.ssh/deploy_key
             IdentitiesOnly yes
             StrictHostKeyChecking yes
-            Batchmode yes
+            BatchMode yes
           EOF
           chmod 600 ~/.ssh/config
           key_bytes=$(wc -c < ~/.ssh/deploy_key)
