@@ -1,0 +1,116 @@
+name: Deploy (reusable)
+
+on:
+  workflow_call:
+    inputs:
+      target_dir:
+        required: true
+        type: string
+      site_url:
+        required: true
+        type: string
+      concurrency_group:
+        required: true
+        type: string
+    secrets:
+      ssh_key:
+        required: true
+      ssh_user:
+        required: true
+      ssh_host:
+        required: true
+      known_hosts: 
+        required: true
+      basic_auth:
+        required: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: ${{ inputs.concurrency_group }}
+      cancel-in-progress: false
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          # use the cached version of tarballs that npm uses to build node_modules
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Build production files
+        run: |
+          npm run build
+          # test for the existence of index.html
+          test -s dist/index.html
+      - name: Configure ssh
+        env:
+          SSH_KEY: ${{ secrets.ssh_key }}
+          KNOWN_HOSTS: ${{ secrets.known_hosts }}
+          VPS_HOST: ${{ secrets.ssh_host }}
+          VPS_USER: ${{ secrets.ssh_user }}
+        run: |
+          # create directory and subdirectory and override with 700 (rwe) if already exists
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/deploy_key ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<EOF
+            HostName $VPS_HOST
+            User $VPS_USER
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+            Batchmode yes
+          EOF
+          chmod 600 ~/.ssh/config
+
+      - name: Preserve build
+        env:
+          TARGET_DIR: ${{ inputs.target_dir }}
+        run: |
+          # shellcheck disable=SC2029 # TARGET_DIR intentionally expands locally; the heredoc runs remotely.
+          ssh target "bash -s -- '$TARGET_DIR'" <<'EOF'
+            set -e
+            test -w "$1"
+            mkdir -p ~/website-backups
+            backup=$(mktemp -d ~/website-backups/build-XXXXXXX)
+            cp -a "$1/." "$backup"
+            echo "Previous build saved to $backup"
+          EOF
+
+      - name: Upload files
+        env:
+          TARGET_DIR: ${{ inputs.target_dir }}
+        run: |
+          # copy directory recursively (-r), include symbolic links (-l), set permissions to same as source (-p)
+          # increase verbosity of output (-v), compress (-z)
+          # set directory permission to rwx for owner, and rx for group and others
+          # set file permissions to rw for owner and read for others 
+          rsync -rlpvz --delete \
+          --chmod=D755,F644 \
+          dist/ "target:${TARGET_DIR}/"
+
+      - name: Check the site is up
+        env:
+          SITE_URL: ${{ inputs.site_url }}
+          BASIC_AUTH: ${{ secrets.basic_auth }}
+        run: |
+          auth=()
+          # test if $BASIC_AUTH is not less than 0
+          if [ -n "$BASIC_AUTH" ]; then auth=(-u "$BASIC_AUTH"); fi
+          # `${auth[@]}` expands the array into `-u "$BASIC_AUTH}`
+          curl -fsS --retry 3 --retry-delay 5 "${auth[@]}" -o /dev/null "$SITE_URL"
+          echo "$SITE_URL is up"
+
+      - name: remove deploy credentials
+        if: always()
+        run: rm -f ~/.ssh/deploy_key ~/.ssh/config
+
+
+
