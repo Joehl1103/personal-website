@@ -1,0 +1,25 @@
+name: Deploy to staging
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [master]
+    paths:
+      - ".github/workflows/deploy.yml"
+      - ".github/workflows/staging.yml"
+      - "scripts/deploy/**"
+jobs:
+  deploy_staging:
+    # Fork pull requests do not receive secrets. Run only for this repository, and for a manual dispatch.
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    uses: ./.github/workflows/deploy.yml
+    with:
+      target_dir: /var/www/personal-website-staging
+      site_url: https://staging.joseph-loomis.com
+      concurrency_group: stagin_deployment
+    secrets:
+      ssh_key: ${{ secrets.STAGING_SSH_KEY }}
+      ssh_user: ${{ secrets.STAGING_USER }}
+      ssh_host: ${{ secrets.VPS_HOST }}
+      known_hosts: ${{ secrets.VPS_KNOWN_HOSTS }}
+      basic_auth: ${{ secrets.STAGING_BASIC_AUTH }}
