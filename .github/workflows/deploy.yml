@@ -34,20 +34,66 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - name: Log deploy inputs
+        working-directory: ${{ github.workspace }}
+        env:
+          TARGET_DIR: ${{ inputs.target_dir }}
+          SITE_URL: ${{ inputs.site_url }}
+          CONCURRENCY_GROUP: ${{ inputs.concurrency_group }}
+          BASIC_AUTH: ${{ secrets.basic_auth }}
+        run: |
+          echo "Target directory: ${TARGET_DIR}"
+          echo "Site URL: ${SITE_URL}"
+          echo "Concurrency group: ${CONCURRENCY_GROUP}"
+          if [ -n "${BASIC_AUTH}" ]; then
+            echo "Basic auth secret is set: true"
+          else
+            echo "Basic auth secret is set: false"
+          fi
+          echo "Event: ${GITHUB_EVENT_NAME}"
+          echo "Ref: ${GITHUB_REF}"
+          echo "SHA: ${GITHUB_SHA}"
+          echo "Runner: ${RUNNER_OS} ${RUNNER_ARCH}"
+      - name: Check out the repository
+        uses: actions/checkout@v6
+      - name: Log checked out revision
+        run: |
+          echo "Checked out $(git rev-parse HEAD)"
+          echo "Commit: $(git log -1 --format='%h %s')"
+          echo "Working directory: $(pwd)"
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
         with:
           node-version: "24"
           # use the cached version of tarballs that npm uses to build node_modules
           cache: "npm"
           cache-dependency-path: frontend/package-lock.json
+      - name: Log Node.js toolchain
+        run: |
+          echo "Node: $(node -v)"
+          echo "npm: $(npm -v)"
+          echo "Working directory: $(pwd)"
       - name: Install dependencies
-        run: npm ci
+        run: |
+          echo "Installing dependencies with npm ci in $(pwd)"
+          if ! npm ci; then
+            echo "npm ci failed in $(pwd)" >&2
+            exit 1
+          fi
+          echo "Dependencies installed"
       - name: Build production files
         run: |
-          npm run build
-          # test for the existence of index.html
-          test -s dist/index.html
+          echo "Building production files in $(pwd)"
+          if ! npm run build; then
+            echo "Production build failed" >&2
+            exit 1
+          fi
+          if [ ! -s dist/index.html ]; then
+            echo "Build did not produce a non-empty dist/index.html" >&2
+            ls -la dist >&2 || echo "dist/ is missing" >&2
+            exit 1
+          fi
+          echo "Build produced dist/index.html ($(wc -c < dist/index.html) bytes)"
       - name: Configure ssh
         env:
           SSH_KEY: ${{ secrets.ssh_key }}
@@ -55,6 +101,7 @@ jobs:
           VPS_HOST: ${{ secrets.ssh_host }}
           VPS_USER: ${{ secrets.ssh_user }}
         run: |
+          echo "Writing SSH client files for host alias 'target'"
           # create directory and subdirectory and override with 700 (rwe) if already exists
           install -d -m 700 ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
@@ -69,32 +116,91 @@ jobs:
             Batchmode yes
           EOF
           chmod 600 ~/.ssh/config
+          key_bytes=$(wc -c < ~/.ssh/deploy_key)
+          hosts_bytes=$(wc -c < ~/.ssh/known_hosts)
+          echo "SSH key bytes: ${key_bytes}"
+          echo "known_hosts bytes: ${hosts_bytes}"
+          echo "known_hosts lines: $(wc -l < ~/.ssh/known_hosts)"
+          if [ "${key_bytes}" -le 1 ]; then
+            echo "SSH key file is empty" >&2
+            exit 1
+          fi
+          if [ "${hosts_bytes}" -le 1 ]; then
+            echo "known_hosts file is empty" >&2
+            exit 1
+          fi
+          echo "Effective SSH settings for host alias 'target':"
+          if ! ssh -G target | grep -E '^(user|hostname|identityfile|identitiesonly|stricthostkeychecking|batchmode) '; then
+            echo "Could not read SSH settings for host alias 'target'. Resolved config:" >&2
+            ssh -G target >&2 || true
+            exit 1
+          fi
+          echo "SSH client configured"
 
       - name: Preserve build
         env:
           TARGET_DIR: ${{ inputs.target_dir }}
         run: |
+          echo "Preserving existing files at ${TARGET_DIR} via ssh host alias 'target'"
           # shellcheck disable=SC2029 # TARGET_DIR intentionally expands locally; the heredoc runs remotely.
-          ssh target "bash -s -- '$TARGET_DIR'" <<'EOF'
-            set -e
-            test -w "$1"
-            mkdir -p ~/website-backups
-            backup=$(mktemp -d ~/website-backups/build-XXXXXXX)
-            cp -a "$1/." "$backup"
-            echo "Previous build saved to $backup"
+          if ! ssh target "bash -s -- '$TARGET_DIR'" <<'EOF'
+            set -euo pipefail
+            target=$1
+            echo "Remote identity: $(id)"
+            echo "Remote home: ${HOME}"
+            echo "Preserve target: ${target}"
+            if [ ! -e "${target}" ]; then
+              echo "Target does not exist: ${target}" >&2
+              parent=$(dirname "${target}")
+              echo "Parent directory:" >&2
+              ls -ld "${parent}" >&2 || echo "Cannot list parent: ${parent}" >&2
+              exit 1
+            fi
+            if [ ! -d "${target}" ]; then
+              echo "Target is not a directory: ${target}" >&2
+              ls -ld "${target}" >&2
+              exit 1
+            fi
+            if [ ! -w "${target}" ]; then
+              echo "Target is not writable by $(id -un): ${target}" >&2
+              ls -ld "${target}" >&2
+              exit 1
+            fi
+            echo "Target is writable: $(ls -ld "${target}")"
+            mkdir -p "${HOME}/website-backups"
+            echo "Backup directory ready: ${HOME}/website-backups"
+            backup=$(mktemp -d "${HOME}/website-backups/build-XXXXXXX")
+            echo "Copying ${target} to ${backup}"
+            cp -a "${target}/." "${backup}"
+            echo "Previous build saved to ${backup}"
           EOF
+          then
+            echo "Preserve build failed for ${TARGET_DIR}" >&2
+            exit 1
+          fi
+          echo "Preserve build finished for ${TARGET_DIR}"
 
       - name: Upload files
         env:
           TARGET_DIR: ${{ inputs.target_dir }}
         run: |
+          echo "Uploading dist/ to target:${TARGET_DIR}/"
+          if [ ! -d dist ]; then
+            echo "dist/ is missing, nothing to upload" >&2
+            exit 1
+          fi
+          echo "Local dist file count: $(find dist -type f | wc -l)"
           # copy directory recursively (-r), include symbolic links (-l), set permissions to same as source (-p)
           # increase verbosity of output (-v), compress (-z)
           # set directory permission to rwx for owner, and rx for group and others
-          # set file permissions to rw for owner and read for others 
-          rsync -rlpvz --delete \
-          --chmod=D755,F644 \
-          dist/ "target:${TARGET_DIR}/"
+          # set file permissions to rw for owner and read for others
+          if ! rsync -rlpvz --delete \
+            --chmod=D755,F644 \
+            dist/ "target:${TARGET_DIR}/"; then
+            echo "rsync failed for target:${TARGET_DIR}/" >&2
+            exit 1
+          fi
+          echo "Upload finished for target:${TARGET_DIR}/"
 
       - name: Check the site is up
         env:
@@ -102,15 +208,30 @@ jobs:
           BASIC_AUTH: ${{ secrets.basic_auth }}
         run: |
           auth=()
-          # test if $BASIC_AUTH is not less than 0
-          if [ -n "$BASIC_AUTH" ]; then auth=(-u "$BASIC_AUTH"); fi
-          # `${auth[@]}` expands the array into `-u "$BASIC_AUTH}`
-          curl -fsS --retry 3 --retry-delay 5 "${auth[@]}" -o /dev/null "$SITE_URL"
-          echo "$SITE_URL is up"
+          if [ -n "$BASIC_AUTH" ]; then
+            echo "Checking ${SITE_URL} with basic auth"
+            auth=(-u "$BASIC_AUTH")
+          else
+            echo "Checking ${SITE_URL} without basic auth"
+          fi
+          # `${auth[@]}` expands the array into `-u "$BASIC_AUTH"`
+          if ! curl -fsS --retry 3 --retry-delay 5 -D - "${auth[@]}" -o /dev/null "$SITE_URL"; then
+            echo "Site check failed for ${SITE_URL}" >&2
+            exit 1
+          fi
+          echo "${SITE_URL} is up"
 
       - name: remove deploy credentials
         if: always()
-        run: rm -f ~/.ssh/deploy_key ~/.ssh/config
+        run: |
+          echo "Removing ~/.ssh/deploy_key and ~/.ssh/config"
+          rm -fv ~/.ssh/deploy_key ~/.ssh/config
+          if [ -e ~/.ssh/deploy_key ] || [ -e ~/.ssh/config ]; then
+            echo "Deploy credentials are still present after removal" >&2
+            ls -l ~/.ssh/deploy_key ~/.ssh/config >&2 || true
+            exit 1
+          fi
+          echo "Deploy SSH key and client config are gone"
 
 
 
