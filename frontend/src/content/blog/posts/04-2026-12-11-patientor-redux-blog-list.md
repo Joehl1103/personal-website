@@ -22,7 +22,7 @@ I just got done revamping a couple projects from my time doing the Full Stack Op
 
 ### Objectives and expectations
 
-I originally built both of these projects in 2025, as part of the Full Stack Open Course, [Parts 6, Advanced State Management](https://fullstackopen.com/en/part6)<a class="footnote-ref" id="ref-1" href="#1"><sup>1</sup></a> and [9 - TypeScript](https://fullstackopen.com/en/part9). During the course, most of my effort was spent on getting the full stack working together. The UI was an after-thought. UI has not been a priority for me in my development journey. Since my background is in operations automation and integrations, I have focused mostly on back-end work, infrastructure, database and data manipulation. I did not expect to get as sucked into the process as I was. I struggled initially with the CSS syntax but ultimately I discovered that I really enjoyed sculpting the UI. Even more  than simply working on the interface, however, I rediscovered how enjoyable it is to move throughout the stack. Yes, tweaking the UI is one thing, but displaying the correct information from the back-end requires understanding the data contract as it moves through the stack, and managing that state on the front-end. It gave me a renewed appreciation for efficient state-management, as well as the rich layered quality of a full-stack application, where each module plays its own distinct (but not repetitive) role within the application orchestra.
+I originally built both of these projects in 2025, as part of the Full Stack Open Course, [Parts 6, Advanced State Management](https://fullstackopen.com/en/part6)<footnote-ref data-id="1"></footnote-ref> and [9 - TypeScript](https://fullstackopen.com/en/part9). During the course, most of my effort was spent on getting the full stack working together. The UI was an after-thought. UI has not been a priority for me in my development journey. Since my background is in operations automation and integrations, I have focused mostly on back-end work, infrastructure, database and data manipulation. I did not expect to get as sucked into the process as I was. I struggled initially with the CSS syntax but ultimately I discovered that I really enjoyed sculpting the UI. Even more  than simply working on the interface, however, I rediscovered how enjoyable it is to move throughout the stack. Yes, tweaking the UI is one thing, but displaying the correct information from the back-end requires understanding the data contract as it moves through the stack, and managing that state on the front-end. It gave me a renewed appreciation for efficient state-management, as well as the rich layered quality of a full-stack application, where each module plays its own distinct (but not repetitive) role within the application orchestra.
 
 ### Technologies and learnings
 
@@ -46,11 +46,8 @@ If you are interested in taking a look at the source code ([<i class="fa-brands 
 
 PS: note about use of AI. While I am committed to not using agents to generate code that I don't understand in my personal projects, I did experiment in the redux project with finding the limits of where I am comfortable having agents do the work for me. Ie. where are the limits of my own understanding and desire for control, where I not only feel comfortable letting the agent write the code, but I actually want it to. It turns out, that, the more I write the code by hand ([I agree with @tsoding that this is not a good expression](https://youtu.be/ovNL3A5rVhA?si=dK-2SAhFomysVi5V)), the more comfortable I feel using agents to work on discrete parts of my code. This, because it would not be worth my time to do, since I already know it, and perhaps don't much care about learning (read:  understanding) it, usually because it is not worth learning, or I already know it, so I can "see" it logical unfolding and don't need to work through it myself.
 
-<hr class="footnote-separator">
-
-<h5 class="footnote-header">Footnotes</h5>
-<ol class="footnotes">
-  <li id="1" class="footnote"> 
-    <p class="footnote-text">Note that this module now uses Zustand for state-management as opposed to Redux.</p><a class="footnote-back" href="#ref-1" aria-label="back to reference 1">↩</a>
-  </li>
-</ol>
+<footnotes-component>
+  <footnote-component data-id="1">
+    Note that this module now uses Zustand for state-management as opposed to Redux.
+  </footnote-component>
+</footnotes-component>

@@ -10,6 +10,9 @@
 @import "./styles/components/socials.css";
 @import "./styles/components/project.css";
 @import "./styles/components/post.css";
+@import "./styles/components/footnotes/footnote-ref.css";
+@import "./styles/components/footnotes/footnote.css";
+@import "./styles/components/footnotes/footnotes.css";
 
 /*Views*/
 @import "./styles/views/home.css";

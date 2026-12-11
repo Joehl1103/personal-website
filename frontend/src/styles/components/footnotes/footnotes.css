@@ -1,0 +1,23 @@
+footnotes-component {
+  display: block;
+}
+
+#content hr.footnote-separator {
+  width: 4.5rem;
+  height: 0;
+  margin: 2.5rem auto 0;
+  border: none;
+  border-top: 1px solid var(--border-color);
+}
+
+.footnote-header {
+  margin-bottom: 0;
+}
+
+.footnotes {
+  margin-top: 0;
+  list-style: none;
+  counter-reset: footnote-counter;
+  margin-left: 0;
+  padding-left: 0;
+}
