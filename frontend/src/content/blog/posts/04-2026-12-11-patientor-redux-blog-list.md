@@ -42,7 +42,7 @@ I love UI work. Given my background in art and design, I find a lot of joy in bu
 
 Development is wonderful. The more I learn the more I want to learn. That's how you know something is worthwhile.
 
-If you are interested in taking a look at the source code ([<i class="fa-brands fa-github"></i> Patientor](https://github.com/Joehl1103/fso-patientor-typescript) and [<i class="fa-brands fa-github"></i> Redux blog list](https://github.com/Joehl1103/fso-blogs-redux)), I welcome any feedback!
+If you are interested in taking a look at the source code (<github-link data-href="https://github.com/Joehl1103/fso-patientor-typescript">Patientor</github-link> and <github-link data-href="https://github.com/Joehl1103/fso-blogs-redux">Redux blog list</github-link>), I welcome any feedback!
 
 PS: note about use of AI. While I am committed to not using agents to generate code that I don't understand in my personal projects, I did experiment in the redux project with finding the limits of where I am comfortable having agents do the work for me. Ie. where are the limits of my own understanding and desire for control, where I not only feel comfortable letting the agent write the code, but I actually want it to. It turns out, that, the more I write the code by hand ([I agree with @tsoding that this is not a good expression](https://youtu.be/ovNL3A5rVhA?si=dK-2SAhFomysVi5V)), the more comfortable I feel using agents to work on discrete parts of my code. This, because it would not be worth my time to do, since I already know it, and perhaps don't much care about learning (read:  understanding) it, usually because it is not worth learning, or I already know it, so I can "see" it logical unfolding and don't need to work through it myself.
 
