@@ -13,12 +13,25 @@ class Dialog extends HTMLElement {
   render() {
     this.alt = this.dataset.alt
     this.src = this.dataset.src
-    this.dialogId = this.dataset.dialogId
-
+    this.dialogid = this.dataset.dialogid
+    console.log('dialogid',this.dialogid)
+console.log(fillTemplateVariables(body, {
+      children: fillTemplateVariables(
+        `<img data-testid="child" class="children" src="{{src}}" alt="{{alt}}" width="{{width}}">`,
+        { src: this.src, width: "1000px" }),
+      open: fillTemplateVariables(
+        `<img data-testid="dialog" class="open post-image" src="{{src}}" alt="{{alt}}" width="{{width}}">`,
+        { src: this.src, width: "600px" }),
+      dialogid: this.dialogid,
+    }))
     this.innerHTML = fillTemplateVariables(body, {
-        children: fillTemplateVariables(`<img data-testid="child" class="children" src="{{src}}" alt="{{alt}} width="{{width}}">`,{ src: this.src, width: "200px" }),
-      open: fillTemplateVariables(`<img data-testid="dialog" class="open" src="{{src}}" alt="{{alt}}" width="{{width}}">`,{ src: this.src, width: "400px" }),
-      dialogId: this.dialogId,
+      children: fillTemplateVariables(
+        `<img data-testid="child" class="children" src="{{src}}" alt="{{alt}}" width="{{width}}">`,
+        { src: this.src, width: "1000px" }),
+      open: fillTemplateVariables(
+        `<img data-testid="dialog" class="open post-image" src="{{src}}" alt="{{alt}}" width="{{width}}">`,
+        { src: this.src, width: "600px" }),
+      dialogid: this.dialogid,
     });
   }
 }

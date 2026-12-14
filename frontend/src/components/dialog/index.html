@@ -1,7 +1,7 @@
-<button style="background: none; border: none" class="open-dialog-button" command="show-modal" commandfor="{{dialogId}}">{{open}}</button>
-<dialog id="{{dialogId}}">
-  <div className="child-div">
+<button class="open-dialog-button" command="show-modal" commandfor="{{dialogid}}">{{open}}</button>
+<dialog id="{{dialogid}}">
+  <div class="child-div">
     {{children}}
-    <button className="close-dialog-button" command="close" commandfor="{{dialogId}"}>Close</button>
+    <button class="close-dialog-button" command="close" commandfor="{{dialogid}}"}>Close</button>
   </div>
 </dialog>

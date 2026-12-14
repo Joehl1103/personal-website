@@ -1,0 +1,16 @@
+.open-dialog-button {
+  background: none; 
+  border: none;
+}
+
+dialog {
+  /* border: 1px solid white; */
+}
+
+.child-div {
+  display:flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1em;
+}
