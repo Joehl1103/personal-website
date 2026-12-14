@@ -10,3 +10,4 @@ import "./components/github-link/index.js";
 import "./components/footnotes/footnote-ref/index.js";
 import "./components/footnotes/footnote/index.js";
 import "./components/footnotes/footnotes-component/index.js";
+import "./components/dialog/index.js";
