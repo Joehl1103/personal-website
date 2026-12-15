@@ -10,35 +10,27 @@ I just got done revamping a couple projects from my time doing the Full Stack Op
 
 <div id="2026-12-11-patientor-redux-blog-list" class="post-image-column">
   <h3>Patientor</h3>
-  <div class="post-image-row" style="width: 100%;">
-    <dialog-component 
+  <div class="post-image-row post-screenshot-row">
+    <dialog-component
             class="post-image"
-            style="flex: 1 1 0;
-            min-width: 0"
             data-src="/assets/blog/patientor-light.png"
             data-dialogid="patientor-light"
         ></dialog-component>
-    <dialog-component 
+    <dialog-component
             class="post-image"
-            style="flex: 1 1 0;
-            min-width: 0"
             data-src="/assets/blog/patientor-dark.png"
             data-dialogid="patientor-dark"
         ></dialog-component>
   </div>
   <h3>Blog listing</h3>
-  <div class="post-image-row" style="width: 100%;">
-    <dialog-component 
+  <div class="post-image-row post-screenshot-row">
+    <dialog-component
             class="post-image"
-            style="flex: 1 1 0;
-            min-width: 0"
             data-src="/assets/blog/redux-blog-list-light.png"
             data-dialogid="redux-blog-list-light"
         ></dialog-component>
-    <dialog-component 
+    <dialog-component
             class="post-image"
-            style="flex: 1 1 0;
-            min-width: 0"
             data-src="/assets/blog/redux-blog-list-dark.png"
             data-dialogid="redux-blog-list-dark"
         ></dialog-component>
