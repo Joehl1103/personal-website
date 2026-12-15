@@ -5,6 +5,8 @@ import body from "./index.html?raw"
 import error from "./error.html?raw"
 import { fillTemplateVariables } from "../../helpers.js";
 
+console.log('body',body)
+
 export default class extends AbstractView {
   constructor(){
     super();
@@ -22,6 +24,7 @@ export default class extends AbstractView {
       //TODO: refactor url creation dynamically
       const raw = await import(`../../content/blog/posts/${this.slug}.md?raw`)
       const { meta, body } = parseFrontMatter(raw.default)
+      console.log('body',body)
       const html = mdToHTML(body)
       return fillTemplateVariables(this.body,{
         iconElement: iconElements.left_arrow,

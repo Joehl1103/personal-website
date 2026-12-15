@@ -5,9 +5,6 @@ test.beforeEach(async ({ page }) => {
 })
 
 test("blog home page", async ({ page }) => {
-  page.on("console",(msg) => {
-    console.log(msg)
-  })
   await expect(page.locator(".main-headers")).toContainText("Blog");
   await expect(page.locator(".blog-top > *")).toHaveCount(3);
   await expect(page.locator(".blog-divider")).toBeVisible();

@@ -31,6 +31,14 @@
   height: auto;
 }
 
+.post-content code {
+  background-color: var(--hover-color);
+  outline: 1px solid var(--border-color);
+  padding: 1px;
+  overflow-x: auto;
+  font-size: 12px;
+}
+
 .post-image-column {
   display: flex; 
   flex-direction: column; 

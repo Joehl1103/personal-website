@@ -29,15 +29,11 @@ test.describe("dialog",() => {
   }
 
   test('dialog opens image that is larger than the one displayed on the page', async ({ page }) => {
-    page.on('console',(content)=>{
-      console.log(content)
-    })
     await openPageWithImages(page);
     const postImageColumn = page.locator(".post-image-column");
     const firstRow = postImageColumn.locator(".post-image-row").first();
     let naturalWidth;
     await firstRow.evaluate((el) => {
-      console.log(el.role)
       if(el.role === "img"){
         naturalWidth = el.naturalWidth
       }
@@ -62,7 +58,6 @@ test.describe("dialog",() => {
     await openPageWithImages(page);
     await openDialog(page);
     const box = await page.locator("dialog").boundingBox()
-    console.log("box",box)
     await page.mouse.click(box.x /2, box.y + box.height / 2)
     expect(page.getByTestId("child")).not.toBeVisible()
   })

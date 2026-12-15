@@ -6,7 +6,6 @@ import { parseDate } from "./helpers.js";
 import body from "./index.html?raw";
 import { fillTemplateVariables } from "../../helpers.js";
 
-console.log()
 export default class extends AbstractView {
   constructor(manifestArg = undefined, documentArg = undefined) {
     super(body,{
@@ -49,7 +48,6 @@ export default class extends AbstractView {
   }
 
   async getHtml() {
-    console.log(this.slots)
     return fillTemplateVariables(body,this.slots)
   }
 }

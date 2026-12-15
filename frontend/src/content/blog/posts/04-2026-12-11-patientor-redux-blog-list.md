@@ -9,6 +9,7 @@ linkedin_link:
 I just got done revamping a couple projects from my time doing the Full Stack Open curriculum: [Patientor](https://fso-patientor-typescript.vercel.app/), a TypeScript medical data management application, and [a blog listing app](https://fso-blogs-redux.vercel.app/) using Redux for state-management. Both of these use React for the front-end and express on the back-end.
 
 <div id="2026-12-11-patientor-redux-blog-list" class="post-image-column">
+  <h3>Patientor</h3>
   <div class="post-image-row" style="width: 100%;">
     <dialog-component 
             class="post-image"
@@ -25,7 +26,7 @@ I just got done revamping a couple projects from my time doing the Full Stack Op
             data-dialogid="patientor-dark"
         ></dialog-component>
   </div>
-
+  <h3>Blog listing</h3>
   <div class="post-image-row" style="width: 100%;">
     <dialog-component 
             class="post-image"
@@ -46,7 +47,7 @@ I just got done revamping a couple projects from my time doing the Full Stack Op
 
 ### Objectives and expectations
 
-I originally built both of these projects in 2025, as part of the Full Stack Open Course, [Parts 6, Advanced State Management](https://fullstackopen.com/en/part6)<footnote-ref data-id="1"></footnote-ref> and [9 - TypeScript](https://fullstackopen.com/en/part9). During the course, most of my effort was spent on getting the full stack working together. The UI was an after-thought. UI has not been a priority for me in my development journey. Since my background is in operations automation and integrations, I have focused mostly on back-end work, infrastructure, database and data manipulation. I did not expect to get as sucked into the process as I was. I struggled initially with the CSS syntax but ultimately I discovered that I really enjoyed sculpting the UI. Even more  than simply working on the interface, however, I rediscovered how enjoyable it is to move throughout the stack. Yes, tweaking the UI is one thing, but displaying the correct information from the back-end requires understanding the data contract as it moves through the stack, and managing that state on the front-end. It gave me a renewed appreciation for efficient state-management, as well as the rich layered quality of a full-stack application, where each module plays its own distinct (but not repetitive) role within the application orchestra.
+I originally built both of these projects in 2025, as part of the Full Stack Open Course, [Parts 6, Advanced State Management](https://fullstackopen.com/en/part6)<footnote-ref data-id="1"></footnote-ref> and [9 - TypeScript](https://fullstackopen.com/en/part9). During the course, most of my effort was spent on getting the full stack working together. The UI was an after-thought. UI has not been a priority for me in my development journey. Since my background is in operations automation and integrations, I have focused mostly on back-end work, infrastructure, database and data manipulation. I did not expect to get as captivated by the process. I struggled initially with the CSS syntax butultimately discovered that I really enjoyed sculpting the UI. Even more  than simply working on the interface, however, I rediscovered how enjoyable it is to move throughout the stack. Tweaking the UI is one thing, but displaying the correct information from the back-end requires understanding the data contract as it moves through the stack, and managing that state on the front-end. It gave me a renewed appreciation for efficient state-management, as well as the rich layered quality of a full-stack application, where each module plays its own distinct (but not repetitive) role within the application orchestra.
 
 ### Technologies and learnings
 

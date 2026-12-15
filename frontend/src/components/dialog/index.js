@@ -21,8 +21,6 @@ class Dialog extends HTMLElement {
     this.alt = this.dataset.alt
     this.src = this.dataset.src
     this.dialogid = this.dataset.dialogid
-    console.log('iconElements.cross',iconElements.cross)
-    console.log('dialogid',this.dialogid)
     this.innerHTML = fillTemplateVariables(body, {
       open: fillTemplateVariables(
         `<img data-testid="dialog" class="open post-image" src="{{src}}" alt="{{alt}}" width="{{width}}">`,
