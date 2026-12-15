@@ -11,7 +11,7 @@ export default class extends AbstractView {
     super(body,{
 
     });
-    this.title = this.setTitle("Projects",documentArg);
+    this.title = this.setTitle("Blog | Joseph Loomis",documentArg);
     if(!manifestArg){
       this.manifest = this.#sortManifestByDateDESC(manifestStd);
     } else {

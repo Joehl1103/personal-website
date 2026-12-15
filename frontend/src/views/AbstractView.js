@@ -8,6 +8,7 @@ export default class {
     } else {
       documentArg.title = title;
     }
+    return title;
   }
   async getHtml() {
     return "";

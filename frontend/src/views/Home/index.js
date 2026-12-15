@@ -5,7 +5,7 @@ import body from "./index.html?raw";
 export default class extends AbstractView {
   constructor(documentArg = undefined) {
     super();
-    this.title = this.setTitle("Home", documentArg);
+    this.title = this.setTitle("Joseph Loomis", documentArg);
   }
 
   getTitle() {

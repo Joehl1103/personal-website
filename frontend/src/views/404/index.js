@@ -1,9 +1,9 @@
 import AbstractView from "./../AbstractView.js";
 import body from "./index.html?raw";
 export default class extends AbstractView {
-  constructor(){
+  constructor(documentArg = undefined){
     super();
-    this.title = this.setTitle("404");
+    this.title = this.setTitle("404 - Page Not Found | Joseph Loomis", documentArg);
   }
 
   getTitle(){
