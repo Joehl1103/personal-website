@@ -30,28 +30,19 @@ test.describe("dialog",() => {
 
   test('dialog opens image that is larger than the one displayed on the page', async ({ page }) => {
     await openPageWithImages(page);
-    const postImageColumn = page.locator(".post-image-column");
-    const firstRow = postImageColumn.locator(".post-image-row").first();
-    let naturalWidth;
-    await firstRow.evaluate((el) => {
-      if(el.role === "img"){
-        naturalWidth = el.naturalWidth
-      }
-    })
-    await firstRow.getByRole("img").first().click();
-    const imgDiv = page.locator(".child-div")
-    imgDiv.evaluate((el) => {
-      if(el.role === "img"){
-        expect(el.naturalWidth).toBeGreaterThan(naturalWidth)
-      }
-    })
+    const thumbnail = page.locator(".post-image-row").first().getByRole("img").first();
+    const thumbnailWidth = await thumbnail.evaluate((img) => img.getBoundingClientRect().width);
+    await thumbnail.click();
+    const dialogWidth = await page.locator("dialog[open] [data-testid=child]").evaluate((img) => img.getBoundingClientRect().width);
+    expect(dialogWidth).toBeGreaterThan(thumbnailWidth);
   })
 
   test("clicking on close closes the dialog", async ({ page }) => {
     await openPageWithImages(page);
     await openDialog(page);
-    await page.locator(".child-div").getByRole("button").click()
-    expect(page.getByTestId("child")).not.toBeVisible()
+    const dialog = page.locator("dialog[open]");
+    await dialog.getByRole("button").click();
+    await expect(dialog).not.toBeVisible();
   })
 
   test("clicking outside dialog closes dialog", async ({ page }) => {
