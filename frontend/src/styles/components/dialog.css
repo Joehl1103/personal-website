@@ -6,7 +6,13 @@
 }
 
 dialog {
-  border: 1px solid white;
+  border: none;
+  background: none;
+}
+
+dialog::backdrop {
+  background-color: color-mix(in srgb, var(--nav-footer-bg) 90%, transparent);
+  background-filter: blur(10px);
 }
 
 .child-div {
@@ -16,4 +22,6 @@ dialog {
   align-items: center;
   gap: 1em;
 }
+
+
 
