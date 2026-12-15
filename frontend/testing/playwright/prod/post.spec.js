@@ -6,7 +6,8 @@ test("post display post title, date, content, arrow and view on", async ({ page 
   const firstItem = manifest[0]
   await page.goto(`/blog/${firstItem.slug}`) 
   await expect(page.locator('.post-back-arrow')).toBeVisible();
-  await expect(page.locator(".post-title")).toBeVisible();
+  await expect(page.locator(".post-title")).toHaveText(firstItem.title);
+  await expect(page.locator(".post-title")).not.toContainText("{{");
   await expect(page.locator('.post-content')).toBeVisible();
   await expect(page.locator(".post-date")).toHaveText(BLOG_STRING_DATE_REGEX);
   const separators = await page.getByRole("separator").all();
@@ -20,7 +21,9 @@ test("post display post title, date, content, arrow and view on", async ({ page 
     labels.push(text);
   }
   expect(labels).toEqual(["Substack", "Linkedin", "X"]);
-   
+  const substack = viewOn.getByRole("link", { name: "Substack" });
+  await expect(substack).toHaveAttribute("href", firstItem.substack_link);
+  await expect(substack).not.toHaveAttribute("href", /\{\{/);
 })
 
 test("post images are files from the built site", async ({ page }) => {
