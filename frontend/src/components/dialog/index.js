@@ -1,5 +1,6 @@
 import { fillTemplateVariables } from "../../helpers.js";
 import body from "./index.html?raw";
+import { iconElements } from "../helpers/icons.js";
 
 class Dialog extends HTMLElement {
   constructor() {
@@ -20,6 +21,7 @@ class Dialog extends HTMLElement {
     this.alt = this.dataset.alt
     this.src = this.dataset.src
     this.dialogid = this.dataset.dialogid
+    console.log('iconElements.cross',iconElements.cross)
     console.log('dialogid',this.dialogid)
     this.innerHTML = fillTemplateVariables(body, {
       open: fillTemplateVariables(
@@ -28,7 +30,8 @@ class Dialog extends HTMLElement {
       children: fillTemplateVariables(
         `<img data-testid="child" class="children" src="{{src}}" alt="{{alt}}" width="{{width}}">`,
         { src: this.src, width: "1000px" }),
-       dialogid: this.dialogid,
+      dialogid: this.dialogid,
+      closeIcon: iconElements.cross
     });
   }
 }

@@ -1,7 +1,7 @@
 <button class="open-dialog-button" command="show-modal" commandfor="{{dialogid}}">{{open}}</button>
 <dialog id="{{dialogid}}">
   <div class="child-div">
+    <button class="close-dialog-button" command="close" commandfor="{{dialogid}}" alt="close"}>{{closeIcon}}</button>
     {{children}}
-    <button class="close-dialog-button" command="close" commandfor="{{dialogid}}"}>Close</button>
   </div>
 </dialog>

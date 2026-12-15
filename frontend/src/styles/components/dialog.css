@@ -23,5 +23,15 @@ dialog::backdrop {
   gap: 1em;
 }
 
+.close-dialog-button {
+  background: none;
+  border: none;
+  font-size:20px;
+}
+
+.close-dialog-button:hover {
+  transform: scale(1.50);
+}
+
 
 
