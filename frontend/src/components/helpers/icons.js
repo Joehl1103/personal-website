@@ -15,7 +15,8 @@ const iconClasses = {
   left_arrow: "fa-solid fa-angle-left",
   arrow_link: "fa-solid fa-arrow-up-right-from-square",
   stack: "fa-solid fa-layer-group",
-  code: "fa-solid fa-code"
+  code: "fa-solid fa-code",
+  cross: "fa-solid fa-x"
 };
 
 const iconElements = Object.fromEntries(

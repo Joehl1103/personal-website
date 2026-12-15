@@ -28,5 +28,5 @@ Completed work already includes reactivating the site, deploying the frontend, a
 
 - Answer questions about the code and the plan.
 - Draft options, slice the next step, or review a diff when asked.
-- Prefer the existing stack: vanilla JavaScript, CSS, Webpack, Express for the production build, Playwright. Part 1 stays static. No new framework.
+- Vanilla JavaScript solutions only. Do not add libraries. The existing stack stays: vanilla JavaScript, CSS, Webpack, Express for the production build, Playwright. Part 1 stays static. No new framework.
 - Phase 2 (API, Postgres, auth, deploy changes) waits until the owner starts Part 2.

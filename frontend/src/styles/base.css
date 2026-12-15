@@ -21,3 +21,10 @@ p,a,span,li {
   font-size: 14px;
 }
 
+code {
+  background-color: var(--hover-color);
+  outline: 1px solid var(--border-color);
+  padding: 1px;
+  overflow-x: auto;
+  font-size: 12px;
+}

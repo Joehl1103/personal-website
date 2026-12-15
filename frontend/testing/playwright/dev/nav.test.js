@@ -33,9 +33,6 @@ test.describe("toggle mode", () => {
 
   test("page starts on light", async ({ page }) => {
     const content = await page.locator(".wrapper")
-    page.on("console",(message)=>{
-      console.log(message)
-    })
     const bgColor = await content.evaluate(async (el) => {
        return getComputedStyle(el).backgroundColor
     })

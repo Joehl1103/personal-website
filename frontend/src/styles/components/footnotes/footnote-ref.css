@@ -1,0 +1,10 @@
+footnote-ref {
+  display: inline;
+}
+
+.footnote-ref {
+  font-size: 10px;
+  color: var(--yellow-8);
+  margin-inline-start: 0.15em;
+  text-decoration: none;
+}

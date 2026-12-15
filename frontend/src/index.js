@@ -6,3 +6,8 @@ import "./components/nav/index.js";
 import "./components/project/index.js";
 import "./components/socials/index.js";
 import "./components/blog-list-element/index.js"
+import "./components/github-link/index.js";
+import "./components/footnotes/footnote-ref/index.js";
+import "./components/footnotes/footnote/index.js";
+import "./components/footnotes/footnotes-component/index.js";
+import "./components/dialog/index.js";

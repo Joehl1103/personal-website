@@ -2,9 +2,15 @@ import js from "@eslint/js";
 import globals from "globals";
 import css from "@eslint/css";
 import html from "@html-eslint/eslint-plugin";
-import { defineConfig } from "eslint/config";
+import { defineConfig, globalIgnores } from "eslint/config";
 
 export default defineConfig([
+  globalIgnores([
+    "dist",
+    "node_modules",
+    "playwright-report",
+    "test-results"
+  ]),
   {
     files: ["**/*.{js,mjs,cjs}"],
     ignores: ["**/dist/*.js"],
@@ -19,7 +25,8 @@ export default defineConfig([
     language: "css/css",
     extends: ["css/recommended"],
     rules: {
-      "css/no-invalid-properties": ["error", { allowUnknownVariables: true }]
+      "css/no-invalid-properties": ["error", { allowUnknownVariables: true }],
+      "css/use-baseline": ["error", { allowProperties: ["backdrop-filter"]}]
     }
   },
   {
