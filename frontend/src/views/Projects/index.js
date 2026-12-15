@@ -3,9 +3,9 @@ import AbstractView from "../AbstractView.js";
 import data from "./data.json" with { type: 'json' };
 
 export default class extends AbstractView {
-  constructor() {
+  constructor(documentArg = undefined) {
     super();
-    this.title = this.setTitle("Projects");
+    this.title = this.setTitle("Projects | Joseph Loomis", documentArg);
   }
 
   getTitle() {
