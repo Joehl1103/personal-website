@@ -10,7 +10,7 @@ class Dialog extends HTMLElement {
   connectedCallback() {
     this.render();
     const dialog = this.querySelector("dialog");
-    dialog.addEventListener("click", () => {
+    dialog.addEventListener("click", (event) => {
       if(event.target === dialog){
         dialog.close();
       }

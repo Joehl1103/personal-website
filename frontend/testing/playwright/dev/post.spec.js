@@ -54,11 +54,12 @@ test.describe("dialog",() => {
     expect(page.getByTestId("child")).not.toBeVisible()
   })
 
-  test.only("clicking outside dialog closes dialog", async ({ page }) => {
+  test("clicking outside dialog closes dialog", async ({ page }) => {
     await openPageWithImages(page);
     await openDialog(page);
-    const box = await page.locator("dialog").boundingBox()
-    await page.mouse.click(box.x /2, box.y + box.height / 2)
-    expect(page.getByTestId("child")).not.toBeVisible()
+    const dialog = page.locator("dialog[open]")
+    const box = await dialog.boundingBox()
+    await page.mouse.click(box.x / 2, box.y + box.height / 2)
+    await expect(dialog.getByTestId("child")).not.toBeVisible()
   })
 })
