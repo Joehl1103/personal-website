@@ -16,12 +16,23 @@ test.describe("general post", () => {
 
 
 test.describe("dialog",() => {
-  test.only('dialog opens image that is larger than the one displayed on the page', async ({ page }) => {
+
+  async function openPageWithImages(page){
+    await page.getByRole("link", { name: "A journey up and down the stack"}).click();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("A journey up and down the stack");
+  }
+
+  async function openDialog(page){
+    const postImageColumn = page.locator(".post-image-column");
+    const firstRow = postImageColumn.locator(".post-image-row").first();
+    await firstRow.getByRole("img").first().click();
+  }
+
+  test('dialog opens image that is larger than the one displayed on the page', async ({ page }) => {
     page.on('console',(content)=>{
       console.log(content)
     })
-    await page.getByRole("link", { name: "A journey up and down the stack"}).click();
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("A journey up and down the stack");
+    await openPageWithImages(page);
     const postImageColumn = page.locator(".post-image-column");
     const firstRow = postImageColumn.locator(".post-image-row").first();
     let naturalWidth;
@@ -38,7 +49,21 @@ test.describe("dialog",() => {
         expect(el.naturalWidth).toBeGreaterThan(naturalWidth)
       }
     })
-    await imgDiv.getByRole("button").click()
-    await expect(page.getByTestId("child")).not.toBeVisible()
+  })
+
+  test("clicking on close closes the dialog", async ({ page }) => {
+    await openPageWithImages(page);
+    await openDialog(page);
+    await page.locator(".child-div").getByRole("button").click()
+    expect(page.getByTestId("child")).not.toBeVisible()
+  })
+
+  test.only("clicking outside dialog closes dialog", async ({ page }) => {
+    await openPageWithImages(page);
+    await openDialog(page);
+    const box = await page.locator("dialog").boundingBox()
+    console.log("box",box)
+    await page.mouse.click(box.x /2, box.y + box.height / 2)
+    expect(page.getByTestId("child")).not.toBeVisible()
   })
 })
