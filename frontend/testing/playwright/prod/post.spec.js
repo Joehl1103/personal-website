@@ -25,7 +25,7 @@ test("post display post title, date, content, arrow and view on", async ({ page 
 
 test("post images are files from the built site", async ({ page }) => {
   await page.goto(`/blog/02-2026-11-24-fso-rd`)
-  const images = page.locator(".post-content img")
+  const images = page.locator(".post-content img.open")
   await expect(images).toHaveCount(3)
   const srcs = await images.evaluateAll((els) => els.map((el) => el.getAttribute("src")))
   for (const src of srcs) {
