@@ -12,7 +12,7 @@ dialog {
 
 dialog::backdrop {
   background-color: color-mix(in srgb, var(--nav-footer-bg) 90%, transparent);
-  background-filter: blur(10px);
+  backdrop-filter: blur(1px);
 }
 
 .child-div {
