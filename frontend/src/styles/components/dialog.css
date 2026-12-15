@@ -1,10 +1,12 @@
 .open-dialog-button {
   background: none; 
   border: none;
+  padding: 0;
+  line-height: 0;
 }
 
 dialog {
-  /* border: 1px solid white; */
+  border: 1px solid white;
 }
 
 .child-div {
@@ -14,3 +16,4 @@ dialog {
   align-items: center;
   gap: 1em;
 }
+
